@@ -1,59 +1,53 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { Image } from 'astro:assets';
+import portrait from '../assets/personal.jpeg';
+import PostList from '../components/PostList.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { GITHUB_URL, LINKEDIN_URL, SITE_TITLE } from '../consts';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<SiteLayout>
+	<div class="intro">
+		<div class="wrap intro-inner">
+			<div>
+				<h1>{SITE_TITLE}</h1>
+				<div class="intro-copy">
+					<p>
+						I’m a software engineer specializing in C# and .NET. I enjoy building web apps
+						with Angular and figuring out where software can make a difference for a business.
+					</p>
+					<p>
+						I’m a fan of system design, software architecture, and domain-driven design.
+						I like looking at problems from a few angles and choosing a design that balances
+						cost, complexity, and quality. If a task keeps coming back, I’m probably looking
+						for a way to automate it, and I enjoy experimenting with AI to see where it helps.
+					</p>
+					<p>
+						I’m learning electronics, Rust, and systems programming. I enjoy running and going
+						to the gym.
+					</p>
+				</div>
+				<ul class="profile-links" aria-label="Profiles">
+					<li><a href={LINKEDIN_URL}>LinkedIn</a></li>
+					<li><a href={GITHUB_URL}>GitHub</a></li>
+				</ul>
+			</div>
+			<div class="intro-photo">
+				<Image
+					src={portrait}
+					alt="Mehdi Aghaei on a terrace at sunset"
+					width={624}
+					widths={[208, 416, 624]}
+					sizes="(min-width: 46rem) 16rem, 15rem"
+					format="webp"
+					loading="eager"
+				/>
+			</div>
+		</div>
+	</div>
+
+	<section class="wrap content" aria-labelledby="writing">
+		<h2 id="writing">Writing</h2>
+		<PostList limit={3} />
+	</section>
+</SiteLayout>

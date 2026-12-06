@@ -1,0 +1,34 @@
+---
+import { SITE_TITLE } from '../consts';
+import BaseHead from '../components/BaseHead.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const base = import.meta.env.BASE_URL;
+const blogUrl = `${base}blog/`;
+const isBlog = Astro.url.pathname.startsWith(blogUrl);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead {...Astro.props} />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="masthead">
+			<div class="wrap topbar">
+				<a class="wordmark" href={base}>{SITE_TITLE}</a>
+				<nav aria-label="Main navigation">
+					<a href={blogUrl} aria-current={isBlog ? 'location' : undefined}>Blog</a>
+				</nav>
+			</div>
+		</header>
+		<main id="main">
+			<slot />
+		</main>
+	</body>
+</html>

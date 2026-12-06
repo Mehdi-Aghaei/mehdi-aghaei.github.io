@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	limit?: number;
+}
+
+const { limit } = Astro.props;
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const visiblePosts = posts.slice(0, limit);
+const blogUrl = `${import.meta.env.BASE_URL}blog/`;
+---
+
+{
+	visiblePosts.length === 0 ? (
+		<p class="muted">No posts yet.</p>
+	) : (
+		<ul class="post-list">
+			{visiblePosts.map(({ id, data }) => (
+				<li>
+					<a href={`${blogUrl}${id}/`}>{data.title}</a>
+					<FormattedDate date={data.pubDate} />
+				</li>
+			))}
+		</ul>
+	)
+}
+{limit !== undefined && posts.length > limit && <p><a href={blogUrl}>All posts</a></p>}
