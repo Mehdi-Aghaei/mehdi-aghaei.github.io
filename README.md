@@ -2,7 +2,7 @@
 
 A short introduction and a blog built with Astro.
 
-Run `npm ci`, then `npm run astro -- dev --background` and open http://localhost:4321/my-blog/.
+Run `npm ci`, then `npm run astro -- dev --background` and open http://localhost:4321/.
 
 ## Writing a post
 
